@@ -22,7 +22,7 @@ public class ProdutoService {
     }
 
     public Produto altera(Produto p){
-        produtoDAO.editarProduto(p.getId(), p);
+        produtoDAO.editarProduto(p);
         return p;
     }
 }

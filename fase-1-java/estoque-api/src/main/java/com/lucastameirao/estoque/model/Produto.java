@@ -56,4 +56,22 @@ public class Produto {
         return s.toString();
     }
 
+    public String setNome(String nome){
+        this.nome = nome;
+        return this.nome;
+    }
+
+    public double setPrecoUnitario(double precoUnitario){
+        this.precoUnitario = precoUnitario;
+        return this.precoUnitario;
+    }
+
+    public String getNome(){
+        return nome;
+    }
+
+    public double getPrecoUnitario(){
+        return precoUnitario;
+    }
+
 }

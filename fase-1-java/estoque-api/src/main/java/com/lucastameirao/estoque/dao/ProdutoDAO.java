@@ -16,6 +16,7 @@ public class ProdutoDAO {
 
     public Produto buscarProduto(int id){
         Produto procurado = null;
+
         for(Produto p : produtos){
             if (id == p.getId()) {
                 procurado = p;
@@ -25,16 +26,32 @@ public class ProdutoDAO {
         return procurado;
     }
 
-    public boolean deletarProduto(Produto p){
-        return produtos.remove(p);
+    public boolean deletarProduto(int id){
+
+        Produto deletado = buscarProduto(id);
+
+        Boolean isDeletado = false;
+
+        if (deletado != null) {
+            isDeletado = produtos.remove(deletado);
+        }
+
+        return isDeletado;
+
     }
 
     public Produto editarProduto(Produto p){
-        Produto procurado = buscarProduto(p.getId());
-        if (procurado != null) {
-            
+
+        Produto editado = buscarProduto(p.getId());
+
+        if (editado != null) {
+            produtos.remove(editado);
+            editado.setNome(p.getNome());
+            editado.setPrecoUnitario(p.getPrecoUnitario());
+            produtos.add(editado);
         }
-        return null;
+
+        return editado;
     }
 
 }

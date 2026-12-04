@@ -1,0 +1,21 @@
+{
+  "name": "Java 25 + Maven",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "dev",
+  "updateRemoteUserUID": true,
+
+  // Cache do Maven compartilhado entre TODOS os mini projetos Java
+  "mounts": [
+    "source=estudos-maven-cache,target=/home/dev/.m2,type=volume"
+  ],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    }
+  }
+}

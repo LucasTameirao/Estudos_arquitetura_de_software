@@ -1,0 +1,13 @@
+# IDEs / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Java
+target/
+*.class
+out/
+
+# Variáveis locais
+.env

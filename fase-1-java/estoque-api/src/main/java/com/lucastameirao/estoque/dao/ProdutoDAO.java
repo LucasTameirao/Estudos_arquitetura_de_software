@@ -26,6 +26,10 @@ public class ProdutoDAO {
         return procurado;
     }
 
+    public List<Produto> listarProdutos(){
+        return produtos;
+    }
+
     public boolean deletarProduto(int id){
 
         Produto deletado = buscarProduto(id);

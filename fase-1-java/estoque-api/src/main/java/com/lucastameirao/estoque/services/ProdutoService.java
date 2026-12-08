@@ -1,5 +1,7 @@
 package com.lucastameirao.estoque.services;
 
+import java.util.List;
+
 import com.lucastameirao.estoque.dao.ProdutoDAO;
 import com.lucastameirao.estoque.model.Produto;
 
@@ -9,6 +11,14 @@ public class ProdutoService {
 
     public ProdutoService(ProdutoDAO produtoDAO){
         this.produtoDAO = produtoDAO;
+    }
+
+    public List<Produto> listarProdutos(){
+        return produtoDAO.listarProdutos();
+    }
+
+    public Produto buscarProdutoPorId(int id){
+        return produtoDAO.buscarProduto(id);
     }
 
     public Produto criarProduto(String nome, double preco, int estoque){
